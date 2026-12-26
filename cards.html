@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b09">
+<title>进圈攻略卡 · 佛丹斯克进圈小抄</title>
+<meta name="description" content="CODM 进圈攻略卡：最晚出发时刻计算器与带出处的优势五点，两页切换。">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body id="top">
+<header class="site-head">
+  <div class="head-inner">
+    <a class="site-brand" href="index.html" aria-label="进圈小抄首页">
+      <span class="brand-mark" aria-hidden="true">进</span>
+      <span class="brand-text">进圈小抄<small>VERDANSK · FIELD NOTES</small></span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="index.html" data-nav="home">首页</a>
+      <a href="atlas.html" data-nav="atlas">战术复盘图</a>
+      <a href="cards.html" data-nav="cards">攻略卡</a>
+      <a href="time.html" data-nav="time">出发时刻</a>
+      <a href="reader.html" data-nav="reader">进圈读本</a>
+      <a href="works.html" data-nav="works">作品架</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page" data-cards-page>
+  <section class="cards-intro">
+    <p class="kicker"><span class="pulse"></span>CODM · 使命战场 · 进圈攻略卡</p>
+    <h1>进圈攻略卡</h1>
+    <div class="subtitle">什么时候走 · 站在哪里</div>
+    <p class="tagline">两页：先算最晚什么时候动身，再看五条站位建议和它们的出处。</p>
+    <div class="byline"><span>发起 · 星绒</span><span>整理 · 沈知白</span><span>2026-12-26 · 划页版 v2.0</span></div>
+  </section>
+
+  <div class="card-pager" role="tablist" aria-label="攻略卡分页">
+    <button type="button" class="pg on" data-page="0" role="tab" aria-selected="true">
+      <span class="pn">01</span><span class="pt"><span class="pname">最晚出发时刻</span><span class="ps">秒数 / 距离 · 都能算</span></span>
+    </button>
+    <button type="button" class="pg" data-page="1" role="tab" aria-selected="false">
+      <span class="pn">02</span><span class="pt"><span class="pname">优势五点</span><span class="ps">带出处 · 谁说的</span></span>
+    </button>
+  </div>
+
+  <div class="deck" data-deck>
+    <section class="sheet sheet-time" data-sheet="0" aria-label="第一页：最晚出发时刻">
+      <div data-timecard></div>
+    </section>
+    <section class="sheet sheet-points" data-sheet="1" aria-label="第二页：优势五点" hidden>
+      <div id="points-root"></div>
+    </section>
+  </div>
+
+  <div class="deckfoot">
+    <button type="button" class="dbtn" data-page-prev>← 左页</button>
+    <div class="dhint" data-deck-hint>1 / 2 · 右滑看优势五点</div>
+    <button type="button" class="dbtn" data-page-next>右页 →</button>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner"><span>发起 · 星绒　整理 · 沈知白</span><span>非官方玩家整理 · 数值以当局游戏内提示为准</span><span>2026-12-26</span></div>
+</footer>
+<script src="js/timecard.js"></script>
+<script src="js/cards.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
