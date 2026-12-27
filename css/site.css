@@ -118,7 +118,8 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
 .stat { padding: 5px 11px; border: 1px solid var(--line); border-radius: 6px; background: rgba(12, 21, 16, .56); color: var(--muted); font-family: var(--mono); font-size: 11px; letter-spacing: .02em; }
 .stat b { color: var(--ink); font-size: 12px; }
-.atlas-preview { position: relative; display: block; aspect-ratio: 1.02 / 1; overflow: hidden; border-radius: 20px; border: 1px solid rgba(126, 230, 241, .28); background: #07151c url("../assets/map.webp") center 48% / 106% auto no-repeat; box-shadow: 0 28px 70px rgba(0, 0, 0, .42), 0 0 0 1px rgba(255, 255, 255, .02) inset; text-decoration: none; transition: transform .25s, border-color .25s; }
+.atlas-preview { position: relative; display: block; aspect-ratio: 1.02 / 1; overflow: hidden; border-radius: 20px; border: 1px solid rgba(126, 230, 241, .28); background: #07151c; box-shadow: 0 28px 70px rgba(0, 0, 0, .42), 0 0 0 1px rgba(255, 255, 255, .02) inset; text-decoration: none; transition: transform .25s, border-color .25s; }
+.atlas-preview-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 48%; display: block; }
 .atlas-preview:hover { transform: translateY(-4px); border-color: rgba(126, 230, 241, .62); }
 .atlas-preview::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5, 13, 18, .72) 0%, transparent 22%, transparent 62%, rgba(4, 13, 17, .94) 100%); }
 .preview-top { position: absolute; z-index: 1; left: 18px; right: 18px; top: 16px; display: flex; justify-content: space-between; align-items: center; color: #9dd8e1; font: 10.5px/1.3 var(--mono); letter-spacing: .14em; }
@@ -154,6 +155,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .work { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: rgba(12, 21, 16, .72); color: var(--ink); text-decoration: none; transition: transform .2s, border-color .2s, box-shadow .2s; }
 .work:hover { transform: translateY(-3px); border-color: rgba(126, 230, 241, .42); box-shadow: 0 16px 34px rgba(0, 0, 0, .25); }
 .work-cover { position: relative; aspect-ratio: 16 / 9; background: linear-gradient(135deg, #10232a, #0b1512); background-size: cover; background-position: center; }
+.work-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
 .work-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4, 11, 13, .12), transparent 50%, rgba(4, 11, 13, .38)); }
 .work-kind { position: absolute; z-index: 1; left: 12px; top: 12px; padding: 3px 9px; border-radius: 999px; background: rgba(4, 13, 13, .76); border: 1px solid rgba(255, 255, 255, .15); color: #d6f7fc; font: 10px/1.5 var(--mono); letter-spacing: .08em; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 .work-body { display: flex; flex: 1; flex-direction: column; gap: 7px; padding: 14px 16px 16px; }
@@ -334,7 +336,8 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 
 @media (max-width: 880px) {
   .home-hero { grid-template-columns: 1fr; padding-top: 39px; gap: 28px; }
-  .atlas-preview { aspect-ratio: 1.55 / 1; background-size: cover; background-position: center 43%; }
+  .atlas-preview { aspect-ratio: 1.55 / 1; }
+  .atlas-preview-img { object-position: center 43%; }
   .works-grid, .works-full { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 690px) {
