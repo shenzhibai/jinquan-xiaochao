@@ -5,10 +5,10 @@
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   function card(w) {
-    const cover = w.cover ? ` style="background-image:url('${esc(w.cover)}')"` : '';
+    const cover = w.cover ? `<img src="${esc(w.cover)}"${w.coverSmall ? ` srcset="${esc(w.coverSmall)} 400w, ${esc(w.cover)} 800w" sizes="(max-width: 690px) 90vw, (max-width: 880px) 45vw, 370px"` : ''} width="800" height="450" alt="" loading="lazy" decoding="async">` : '';
     const external = /^https?:/i.test(w.href || '');
     return `<a class="work" href="${esc(w.href || '#')}"${external ? ' target="_blank" rel="noopener"' : ''}>
-      <div class="work-cover${w.cover ? ' has-cover' : ''}"${cover} aria-hidden="true"><span class="work-kind">${esc(w.kind || '作品')}</span></div>
+      <div class="work-cover${w.cover ? ' has-cover' : ''}" aria-hidden="true">${cover}<span class="work-kind">${esc(w.kind || '作品')}</span></div>
       <div class="work-body">
         <div class="work-meta"><span class="work-platform">${esc(w.platform || '作品')}</span><span>${esc(w.date || '')}</span>${w.duration ? `<span>${esc(w.duration)}</span>` : ''}</div>
         <h3 class="work-title">${esc(w.title)}</h3>
