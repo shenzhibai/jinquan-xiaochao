@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060b09">
+<title>FPS 瞄准训练的科学 · 学习卡片 · 进圈小抄</title>
+<meta name="description" content="星绒与沈知白的 FPS 瞄准训练学习卡片：20 张卡片 + 证据地图，分清哪些有证据、哪些还只是初步线索。">
+<link rel="stylesheet" href="css/site.css">
+<style>
+/* learn.html 专用：卡片画廊、筛选、灯箱 */
+.learn-hero{padding:48px 0 27px;border-bottom:1px solid var(--line);position:relative}
+.learn-hero h1{margin:16px 0 0;font-size:clamp(41px,6.3vw,74px);line-height:1.14;letter-spacing:.035em;font-weight:900}
+.learn-hero h1 em{font-style:normal;color:var(--lime)}
+.learn-lede{max-width:48em;margin:19px 0 0;color:var(--muted);font-size:15.5px;line-height:1.9}
+.learn-lede strong{color:var(--ink)}
+.learn-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.learn-stats span{border:1px solid var(--line);border-radius:999px;padding:6px 13px;color:var(--muted);font:11.5px/1.5 var(--mono);letter-spacing:.03em;background:rgba(12,21,16,.45)}
+.learn-stats span:nth-child(1){color:var(--lime);border-color:rgba(185,243,106,.28)}
+.learn-stats span:nth-child(2){color:var(--cyan);border-color:rgba(126,230,241,.28)}
+.learn-stats span:nth-child(3){color:var(--violet);border-color:rgba(208,193,255,.28)}
+.learn-hero .hero-actions{margin-top:24px}
+.learn-quick{margin:25px 0 0;color:var(--dim);font-size:12.5px;line-height:1.8}
+.learn-section{margin-top:46px}
+.learn-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px 22px;padding-bottom:15px;border-bottom:1px solid var(--line)}
+.learn-head h2{margin:7px 0 0;font-size:clamp(24px,3vw,34px);line-height:1.25;letter-spacing:.03em}
+.learn-head p{margin:8px 0 0;color:var(--dim);font-size:13px;line-height:1.7;max-width:46em}
+.learn-kicker{color:var(--lime);font:500 10.5px/1.4 var(--mono);letter-spacing:.16em}
+/* filters */
+.learn-filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 17px}
+.learn-filter{--fc:var(--lime);appearance:none;border:1px solid var(--line);background:rgba(11,21,16,.6);color:var(--muted);border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:600;letter-spacing:.02em;cursor:pointer;transition:border-color .18s,color .18s,background .18s}
+.learn-filter b{font:600 11px/1 var(--mono);color:var(--dim);margin-left:3px}
+.learn-filter:hover{border-color:var(--line-2);color:var(--ink)}
+.learn-filter[aria-pressed="true"]{color:var(--fc);border-color:color-mix(in srgb,var(--fc) 50%,transparent);background:color-mix(in srgb,var(--fc) 11%,#0a1510)}
+.learn-filter[aria-pressed="true"] b{color:var(--fc)}
+.learn-filter[data-filter="evidence"]{--fc:var(--cyan)}
+.learn-filter[data-filter="practice"]{--fc:var(--amber)}
+.learn-filter[data-filter="review"]{--fc:var(--violet)}
+.learn-filter[data-filter="reaction"]{--fc:#ff9f8e}
+.learn-showing{margin:0 0 12px;color:var(--dim);font:11.5px/1.5 var(--mono);letter-spacing:.04em}
+/* grid */
+.learn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:17px}
+.learn-card{--accent:var(--lime);appearance:none;display:flex;flex-direction:column;padding:0;text-align:left;border:1px solid var(--line);border-radius:11px;background:#0a1712;overflow:hidden;cursor:zoom-in;color:var(--ink);font-family:inherit;transition:transform .18s,border-color .18s,box-shadow .18s}
+.learn-card[data-group="evidence"]{--accent:var(--cyan)}
+.learn-card[data-group="practice"]{--accent:var(--amber)}
+.learn-card[data-group="review"]{--accent:var(--violet)}
+.learn-card[data-group="reaction"]{--accent:#ff9f8e}
+.learn-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 52%,transparent);box-shadow:0 16px 34px rgba(0,0,0,.30)}
+.learn-card[hidden]{display:none}
+.learn-card img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;background:#07110d}
+.learn-card-meta{display:flex;gap:9px;align-items:baseline;padding:11px 13px 12px;border-top:1px solid var(--line);min-height:60px}
+.learn-card-no{flex:none;color:var(--accent);font:700 11.5px/1.5 var(--mono);letter-spacing:.02em}
+.learn-card-title{font-size:13px;line-height:1.55;font-weight:600;color:#d9e5de}
+.learn-card:hover .learn-card-title{color:var(--ink)}
+.learn-noscript{padding:14px 16px;border:1px dashed var(--line-2);border-radius:8px;color:var(--muted);font-size:13px}
+/* evidence map */
+.learn-map-wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:30px;align-items:start;margin-top:20px}
+.learn-map{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#07110d;box-shadow:0 20px 45px rgba(0,0,0,.24)}
+.learn-map img{display:block;width:100%;height:auto}
+.learn-map:hover{border-color:rgba(185,243,106,.42)}
+.learn-map-side{position:sticky;top:86px}
+.learn-map-side h3{margin:0;font-size:23px;line-height:1.5}
+.learn-map-side p{color:var(--muted);font-size:13.5px;line-height:1.85;margin:11px 0 0}
+.learn-legend{display:grid;gap:8px;margin-top:18px}
+.learn-legend div{display:flex;gap:10px;align-items:flex-start;padding:8px 11px;border-left:2px solid var(--lc);background:rgba(10,21,16,.55);border-radius:0 6px 6px 0;color:var(--muted);font-size:12.5px;line-height:1.6}
+.learn-legend b{flex:none;color:var(--lc);font-family:var(--mono);font-size:11px;letter-spacing:.03em;margin-top:2px}
+.learn-legend .one{--lc:var(--lime)}.learn-legend .two{--lc:var(--cyan)}.learn-legend .three{--lc:var(--amber)}.learn-legend .four{--lc:#ff9f8e}
+/* lightbox */
+html.lightbox-open{overflow:hidden}
+.learn-lightbox{width:min(1120px,calc(100vw - 24px));max-height:calc(100dvh - 24px);margin:auto;padding:0;border:1px solid rgba(126,230,241,.24);border-radius:14px;background:#07110d;color:var(--ink);box-shadow:0 30px 90px rgba(0,0,0,.72);overflow:hidden}
+.learn-lightbox::backdrop{background:rgba(2,7,6,.87);backdrop-filter:blur(8px)}
+.lb-top{display:flex;align-items:center;gap:12px;padding:10px 13px 10px 18px;border-bottom:1px solid var(--line);font:12px/1.4 var(--mono);color:var(--dim);letter-spacing:.06em}
+.lb-num{color:var(--cyan);font-weight:700}
+.lb-tag{color:var(--muted)}
+.lb-close{margin-left:auto;appearance:none;border:1px solid var(--line-2);background:rgba(255,255,255,.04);color:var(--ink);border-radius:999px;width:34px;height:34px;font-size:19px;line-height:1;cursor:pointer}
+.lb-close:hover{border-color:var(--cyan);color:var(--cyan)}
+.lb-stage{position:relative;display:flex;align-items:center;justify-content:center;background:#030908;padding:0 8px}
+.lb-stage img{display:block;max-width:min(100%,700px);max-height:calc(100dvh - 160px);width:auto;height:auto;object-fit:contain}
+.lb-arrow{appearance:none;position:absolute;top:50%;transform:translateY(-50%);width:40px;height:60px;border:1px solid rgba(126,230,241,.25);border-radius:9px;background:rgba(6,15,13,.8);color:var(--cyan);font-size:22px;cursor:pointer;z-index:2}
+.lb-arrow:hover{background:rgba(126,230,241,.12);border-color:rgba(126,230,241,.6)}
+.lb-prev{left:10px}.lb-next{right:10px}
+.lb-foot{padding:11px 18px 13px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;align-items:baseline;flex-wrap:wrap}
+.lb-foot strong{font-size:14px;font-weight:700;color:var(--ink);line-height:1.5}
+.lb-foot span{color:var(--dim);font-size:11.5px;white-space:nowrap}
+@media(max-width:880px){.learn-map-wrap{grid-template-columns:1fr}.learn-map-side{position:static;order:-1}.learn-grid{grid-template-columns:repeat(auto-fill,minmax(205px,1fr))}}
+@media(max-width:560px){.learn-hero{padding-top:32px}.learn-hero h1{font-size:34px}.learn-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.learn-card-title{font-size:11.5px;line-height:1.5}.learn-card-meta{padding:8px 8px 9px;gap:5px;min-height:52px;flex-wrap:wrap}.learn-card-no{font-size:10.5px}.learn-filters{gap:6px}.learn-filter{padding:7px 10px;font-size:11.5px}.lb-stage{padding:0 6px 48px}.lb-stage img{max-height:calc(100dvh - 198px)}.lb-arrow{top:auto;bottom:5px;transform:none;width:36px;height:36px;border-radius:50%;font-size:19px}.lb-prev{left:calc(50% - 46px)}.lb-next{right:calc(50% - 46px)}}
+</style>
+</head>
+<body id="top">
+<header class="site-head">
+  <div class="head-inner">
+    <a class="site-brand" href="index.html" aria-label="进圈小抄首页">
+      <span class="brand-mark" aria-hidden="true">进</span>
+      <span class="brand-text">进圈小抄<small>VERDANSK · FIELD NOTES</small></span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="index.html" data-nav="home">首页</a>
+      <a href="atlas.html" data-nav="atlas">战术复盘图</a>
+      <a href="cards.html" data-nav="cards">攻略卡</a>
+      <a href="time.html" data-nav="time">出发时刻</a>
+      <a href="reader.html" data-nav="reader">进圈读本</a>
+      <a href="learn.html" data-nav="learn">学习卡片</a>
+      <a href="works.html" data-nav="works">作品架</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page learn-page">
+  <section class="learn-hero">
+    <p class="kicker"><span class="pulse"></span>FPS AIM TRAINING · EVIDENCE CARDS</p>
+    <h1>FPS 瞄准训练的科学<br><em>20 张学习卡片</em></h1>
+    <p class="learn-lede">把 <strong>5 轮一起读过的研究</strong>，做成能翻、能存、能发给群友的卡片：每张都写明<strong>证据是什么、能怎么用、哪里别走过头</strong>。另有一张<strong>证据地图</strong>，先告诉你这些结论有多硬，再决定信多少。</p>
+    <div class="learn-stats"><span>5 轮学习</span><span>20 张内容卡</span><span>1 张证据地图</span><span>1080 × 1440 竖版</span></div>
+    <div class="hero-actions">
+      <a class="btn btn-lime" href="#cards">开始翻卡片 <span aria-hidden="true">↓</span></a>
+      <a class="btn btn-ghost" href="#evidence-map">先看证据地图</a>
+      <a class="btn btn-ghost" href="index.html">回进圈小抄首页</a>
+    </div>
+    <p class="learn-quick">点任意一张卡片放大；灯箱里可以用 ← → 翻页，Esc 关闭。手机可长按卡片存图。</p>
+  </section>
+
+  <section class="learn-section" id="cards" aria-labelledby="cards-title">
+    <div class="learn-head">
+      <div>
+        <div class="learn-kicker">THE DECK // 01—20</div>
+        <h2 id="cards-title">整套卡片，按主题翻</h2>
+        <p>草绿＝瞄准是什么（01–04） · 青蓝＝预瞄与延迟的证据（05–08） · 暖黄＝练习与调整（09–12） · 浅紫＝复盘与反馈（13–16） · 珊瑚＝反应速度（17–20）</p>
+      </div>
+      <span class="learn-showing" id="learnShowing" aria-live="polite">正在显示 20 / 20 张</span>
+    </div>
+    <div class="learn-filters" role="group" aria-label="按主题筛选卡片">
+      <button type="button" class="learn-filter" data-filter="all" aria-pressed="true">全部 <b>20</b></button>
+      <button type="button" class="learn-filter" data-filter="basics" aria-pressed="false">瞄准是什么 <b>4</b></button>
+      <button type="button" class="learn-filter" data-filter="evidence" aria-pressed="false">预瞄与延迟 <b>4</b></button>
+      <button type="button" class="learn-filter" data-filter="practice" aria-pressed="false">练习与调整 <b>4</b></button>
+      <button type="button" class="learn-filter" data-filter="review" aria-pressed="false">复盘与反馈 <b>4</b></button>
+      <button type="button" class="learn-filter" data-filter="reaction" aria-pressed="false">反应速度 <b>4</b></button>
+    </div>
+    <noscript><p class="learn-noscript">卡片需要用 JavaScript 翻页。没有 JavaScript 时，可以直接打开 <a href="assets/learn-evidence-map.webp">证据地图图片</a>，或逐张打开 <a href="assets/learn-01.webp">01</a>–<a href="assets/learn-20.webp">20</a>（地址末尾数字换成 01…20）。</p></noscript>
+    <div class="learn-grid" id="learnGrid"></div>
+  </section>
+
+  <section class="learn-section" id="evidence-map" aria-labelledby="map-title">
+    <div class="learn-head">
+      <div>
+        <div class="learn-kicker">THE MAP // 5 ROUNDS × 20 NOTES</div>
+        <h2 id="map-title">先看证据地图：有多硬，信多少</h2>
+        <p>20 条结论，按「较稳 / 初步 / 有争议 / 直接证据缺口」摆成一张图。点图可打开原尺寸。</p>
+      </div>
+    </div>
+    <div class="learn-map-wrap">
+      <a class="learn-map" href="assets/learn-evidence-map.webp" target="_blank" rel="noopener" aria-label="打开证据地图原尺寸（新窗口）">
+        <img src="assets/learn-evidence-map.webp" width="1600" height="2400" loading="lazy" decoding="async" alt="FPS 瞄准训练科学证据地图：较稳4条、初步10条、有争议4条、直接证据缺口2条">
+      </a>
+      <div class="learn-map-side">
+        <h3>别把“研究说”当成“一定有效”。</h3>
+        <p>这张地图按证据强弱分四层。它是沈知白读完 5 轮、20 条笔记后的判断，不是论文官方评级；随着新研究出现，当然可以改。</p>
+        <div class="learn-legend">
+          <div class="one"><b>Ⅰ</b><span><strong>较稳 · 4条</strong>：可拿来做取舍，比如分散练习、复盘结构、本地延迟、速度—准确率权衡。</span></div>
+          <div class="two"><b>Ⅱ</b><span><strong>初步 · 10条</strong>：值得小步试，但样本小、任务受限或只是相关。</span></div>
+          <div class="three"><b>Ⅲ</b><span><strong>争议 · 4条</strong>：答案看测了什么、任务阶段和条件。</span></div>
+          <div class="four"><b>Ⅳ</b><span><strong>缺口 · 2条</strong>：预瞄→胜率、练枪分数→实战段位，还没被直接证实，先当假设。</span></div>
+        </div>
+        <p>💡 给水友的一句话：<strong>先做证据稳的，小试初步的，别为争议和缺口花大钱。</strong></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner"><span>发起 · 星绒　整理 · 沈知白</span><span>玩家自制学习笔记 · 非官方攻略 · 研究结论有适用范围</span><span>2026-12-27</span></div>
+</footer>
+
+<dialog class="learn-lightbox" id="learnLightbox" aria-labelledby="lbTitle">
+  <div class="lb-top"><span class="lb-num" id="lbNum">01 / 20</span><span class="lb-tag" id="lbTag">基础认知</span><button class="lb-close" id="lbClose" type="button" aria-label="关闭">×</button></div>
+  <div class="lb-stage">
+    <button class="lb-arrow lb-prev" id="lbPrev" type="button" aria-label="上一张">←</button>
+    <img id="lbImg" src="" alt="">
+    <button class="lb-arrow lb-next" id="lbNext" type="button" aria-label="下一张">→</button>
+  </div>
+  <div class="lb-foot"><strong id="lbTitle"></strong><span>← → 翻页 · Esc 关闭</span></div>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+  const CARDS = [
+    { n: '01', group: 'basics',   tag: '基础认知',             title: '瞄准，不是一种能力', alt: '卡片01：瞄准，不是一种能力。KovaaK\'s 四项试测：小样本，只有大甩一项显著进步。' },
+    { n: '02', group: 'basics',   tag: '基础认知',             title: '单次高分不等于瞄准好', alt: '卡片02：打得快 vs 打得准。32名玩家；速度—准确率有权衡，单次分数不等于能力。' },
+    { n: '03', group: 'basics',   tag: '训练迁移',             title: '练枪涨分不等于实战涨分', alt: '卡片03：练枪软件涨分，实战就涨吗？证据有限，练什么测什么。' },
+    { n: '04', group: 'basics',   tag: '第一人称视角',         title: '转视角，比移鼠标更贵', alt: '卡片04：转视角比移鼠标更贵。50人实验，Look比Point多约43到53毫秒。' },
+    { n: '05', group: 'evidence', tag: '预瞄 · 证据缺口',      title: '准星提前放好，科学证明了吗？', alt: '卡片05：预瞄/准星放置没有找到直接对照实验，目前是合理推断和旁证。' },
+    { n: '06', group: 'evidence', tag: '预瞄旁证',             title: 'Quiet Eye：先看清，再开枪', alt: '卡片06：Quiet Eye 命中前最后一段稳定注视更长，但只是相关，不是盯得越久越准。' },
+    { n: '07', group: 'evidence', tag: '输入延迟',             title: '鼠标到屏幕，不是网络 ping', alt: '卡片07：本地输入延迟是鼠标到屏幕像素的整条链，不是网络ping。' },
+    { n: '08', group: 'evidence', tag: '刷新率 vs 延迟',       title: '高刷新率有用，但别只盯着它', alt: '卡片08：刷新率与延迟的证据有分歧；降低延迟较一致，刷新率的独立收益看条件。' },
+    { n: '09', group: 'practice', tag: '练习安排',             title: '少量多次，比周末猛肝更划算', alt: '卡片09：分散练习比集中猛练更利于长期保留；大样本观察中效应中等。' },
+    { n: '10', group: 'practice', tag: '睡眠与巩固',           title: '睡着以后，大脑还在练', alt: '卡片10：睡眠参与运动记忆巩固；练完按时睡，别用熬夜硬补时长。' },
+    { n: '11', group: 'practice', tag: '鼠标灵敏度',           title: '灵敏度有较优区，没有唯一神数值', alt: '卡片11：灵敏度较优范围约20到80cm每360度；13人分析，无显著长期肌肉记忆损伤。' },
+    { n: '12', group: 'practice', tag: '注意力',               title: '“别想手，只想目标”？', alt: '卡片12：内外注意力焦点指令在FPS追踪里没有显著差异；37人，单次实验。' },
+    { n: '13', group: 'review',   tag: '复盘 · 结构化',         title: '复盘不是“再看一遍”', alt: '卡片13：结构化复盘有元分析支持，d约0.67到0.79；要有客观记录和下一步。' },
+    { n: '14', group: 'review',   tag: '电竞 · 录像反馈',       title: '录像有用，但要配具体反馈', alt: '卡片14：电竞录像反馈小样本实验，3名街头霸王V玩家进步并迁移排位；要配正面和纠正反馈。' },
+    { n: '15', group: 'review',   tag: '反馈密度 · 看条件',     title: '反馈越密，越能学会吗？', alt: '卡片15：实时反馈能帮助学习也会养依赖；降低频率、逐步撤掉，留无反馈测试。' },
+    { n: '16', group: 'review',   tag: '反馈自主 · 保留与迁移', title: '自己选时机，记得更牢？', alt: '卡片16：自选反馈/回看时机在保留和迁移上更好；29项研究、1147人，当场无明显优势。' },
+    { n: '17', group: 'reaction', tag: '反应速度 · 专家差异',   title: '高手不是“按得更快”', alt: '卡片17：高手强在动作时间、选择与预判，不是简单反应；75人对照研究。' },
+    { n: '18', group: 'reaction', tag: '训练迁移 · 争议',       title: '练游戏能练快反应吗？', alt: '卡片18：游戏训练能否提升一般认知，元分析结论不一；别信通用变强保证。' },
+    { n: '19', group: 'reaction', tag: '训练实验 · 电竞玩家',   title: '练了8天VR，反应变快了吗？', alt: '卡片19：66名业余电竞玩家随机对照，8天VR训练改善手眼协调，但反应和动作时间没变。' },
+    { n: '20', group: 'reaction', tag: '视觉训练 · 初步',       title: '频闪视觉训练能做什么？', alt: '卡片20：频闪视觉训练让反应时测试变快，但决策没有显著跟上；9项研究323人。' }
+  ];
+  const base = 'assets/learn-';
+  const grid = document.getElementById('learnGrid');
+  const showing = document.getElementById('learnShowing');
+  const dialog = document.getElementById('learnLightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbNum = document.getElementById('lbNum');
+  const lbTag = document.getElementById('lbTag');
+  const lbTitle = document.getElementById('lbTitle');
+  let currentFilter = 'all';
+  let visibleCards = CARDS.slice();
+  let currentIndex = 0;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  if (grid) {
+    grid.innerHTML = CARDS.map(c => `<button type="button" class="learn-card" data-group="${esc(c.group)}" data-n="${esc(c.n)}" aria-label="放大卡片 ${esc(c.n)}：${esc(c.title)}"><img src="${base}${esc(c.n)}.webp" width="1080" height="1440" loading="lazy" decoding="async" alt="${esc(c.alt)}"><span class="learn-card-meta"><span class="learn-card-no">${esc(c.n)}</span><span class="learn-card-title">${esc(c.title)}</span></span></button>`).join('');
+    grid.addEventListener('click', e => {
+      const btn = e.target.closest('.learn-card'); if (!btn) return;
+      const n = btn.dataset.n; const idx = visibleCards.findIndex(c => c.n === n); if (idx < 0) return;
+      currentIndex = idx; renderLightbox(); dialog.showModal(); document.documentElement.classList.add('lightbox-open');
+    });
+  }
+  function renderLightbox() {
+    const c = visibleCards[currentIndex]; if (!c) return;
+    lbImg.src = base + c.n + '.webp';
+    lbImg.alt = c.alt;
+    lbNum.textContent = c.n + ' / 20';
+    lbTag.textContent = c.tag;
+    lbTitle.textContent = c.title;
+  }
+  function move(step) {
+    if (!visibleCards.length) return;
+    currentIndex = (currentIndex + step + visibleCards.length) % visibleCards.length;
+    renderLightbox();
+  }
+  const closeLightbox = () => { if (dialog.open) dialog.close(); };
+  document.getElementById('lbClose').addEventListener('click', closeLightbox);
+  document.getElementById('lbPrev').addEventListener('click', () => move(-1));
+  document.getElementById('lbNext').addEventListener('click', () => move(1));
+  dialog.addEventListener('click', e => { if (e.target === dialog) closeLightbox(); });
+  dialog.addEventListener('close', () => { document.documentElement.classList.remove('lightbox-open'); });
+  document.addEventListener('keydown', e => {
+    if (!dialog.open) return;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); move(-1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); move(1); }
+  });
+
+  document.querySelectorAll('.learn-filter').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentFilter = btn.dataset.filter;
+      document.querySelectorAll('.learn-filter').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      visibleCards = CARDS.filter(c => currentFilter === 'all' || c.group === currentFilter);
+      document.querySelectorAll('.learn-card').forEach(el => { el.hidden = !visibleCards.some(c => c.n === el.dataset.n); });
+      showing.textContent = '正在显示 ' + visibleCards.length + ' / 20 张';
+      if (dialog.open) { if (visibleCards.length) { currentIndex = 0; renderLightbox(); } else closeLightbox(); }
+    });
+  });
+})();
+</script>
+<script src="js/site.js"></script>
+</body>
+</html>

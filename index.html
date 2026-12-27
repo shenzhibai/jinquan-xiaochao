@@ -7,6 +7,22 @@
 <title>佛丹斯克进圈小抄 · 星绒与沈知白的合集</title>
 <meta name="description" content="佛丹斯克进圈小抄网页合集：战术复盘图、进圈攻略卡、最晚出发时刻计算器、进圈读本，还有之后继续加入的新作品。">
 <link rel="stylesheet" href="css/site.css">
+<style>
+/* home: new learning cards banner */
+.learn-banner{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(280px,.82fr);align-items:center;gap:24px;margin-top:34px;padding:27px 29px 28px;border:1px solid rgba(208,193,255,.26);border-radius:13px;background:linear-gradient(112deg,rgba(208,193,255,.11),rgba(126,230,241,.045) 45%,rgba(10,20,16,.88) 76%);color:var(--ink);text-decoration:none;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
+.learn-banner:hover{transform:translateY(-3px);border-color:rgba(208,193,255,.54);box-shadow:0 18px 42px rgba(0,0,0,.30)}
+.learn-banner .section-kicker{color:var(--violet);margin-bottom:7px}
+.learn-banner h2{margin:0;font-size:clamp(27px,3.5vw,39px);line-height:1.25;letter-spacing:.03em}
+.learn-banner h2 em{font-style:normal;color:var(--violet)}
+.learn-banner p{margin:12px 0 0;color:var(--muted);font-size:14px;line-height:1.85;max-width:46em}
+.learn-banner-cta{display:inline-flex;align-items:center;gap:8px;margin-top:17px;color:var(--lime);font-size:13px;font-weight:700;letter-spacing:.03em}
+.learn-banner-preview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;align-items:center}
+.learn-banner-preview img{display:block;width:100%;height:auto;border:1px solid rgba(255,255,255,.13);border-radius:7px;box-shadow:0 10px 24px rgba(0,0,0,.32)}
+.learn-banner-preview img:nth-child(1){transform:rotate(-4deg) translateY(7px)}
+.learn-banner-preview img:nth-child(2){transform:translateY(-4px);z-index:1}
+.learn-banner-preview img:nth-child(3){transform:rotate(4deg) translateY(8px)}
+@media(max-width:690px){.learn-banner{grid-template-columns:1fr;padding:22px 19px}.learn-banner-preview{max-width:330px;margin:1px 0 0}}
+</style>
 </head>
 <body id="top">
 <header class="site-head">
@@ -21,6 +37,7 @@
       <a href="cards.html" data-nav="cards">攻略卡</a>
       <a href="time.html" data-nav="time">出发时刻</a>
       <a href="reader.html" data-nav="reader">进圈读本</a>
+      <a href="learn.html" data-nav="learn">学习卡片</a>
       <a href="works.html" data-nav="works">作品架</a>
     </nav>
   </div>
@@ -31,7 +48,7 @@
     <div class="hero-copy">
       <p class="kicker"><span class="pulse"></span>CODM · 使命战场 · 玩家自制合集</p>
       <h1 class="display">佛丹斯克<span class="accent">进圈小抄</span></h1>
-      <p class="hero-lede">地图、进圈卡、读本，还有以后做出来的新东西，都收在这一个地方。点开就能用，不用下载、不用登录，也不收集你的信息。</p>
+      <p class="hero-lede">地图、进圈卡、读本、学习卡片，还有以后做出来的新东西，都收在这一个地方。点开就能用，不用下载、不用登录，也不收集你的信息。</p>
       <div class="hero-actions">
         <a class="btn btn-lime" href="atlas.html">打开战术复盘图 <span aria-hidden="true">→</span></a>
         <a class="btn btn-ghost" href="cards.html">看进圈攻略卡</a>
@@ -41,6 +58,7 @@
         <span class="stat"><b>113</b> 个区域</span>
         <span class="stat"><b>348</b> 条来袭箭头</span>
         <span class="stat"><b>4</b> 件小工具</span>
+        <span class="stat"><b>20</b> 张学习卡</span>
       </div>
     </div>
     <a class="atlas-preview" href="atlas.html" aria-label="打开佛丹斯克战术复盘图">
@@ -55,6 +73,18 @@
         <span class="preview-s">三档缩放 · 113 区 · 348 条来袭箭头</span>
       </div>
       <span class="preview-arrow" aria-hidden="true">→</span>
+    </a>
+  </section>
+
+  <section aria-labelledby="learn-banner-title">
+    <a class="learn-banner" href="learn.html">
+      <div>
+        <div class="section-kicker">NEW // 学习卡片 · FPS AIM TRAINING</div>
+        <h2 id="learn-banner-title">FPS 瞄准训练的科学<br><em>20 张学习卡片</em></h2>
+        <p>5 轮学习，20 张卡片 + 1 张证据地图。把练枪、预瞄、延迟、灵敏度、复盘讲清楚：哪些有证据，哪些还得等等。</p>
+        <span class="learn-banner-cta">翻开整套卡片 <span aria-hidden="true">→</span></span>
+      </div>
+      <div class="learn-banner-preview" aria-hidden="true"><img src="assets/learn-05.webp" width="1080" height="1440" loading="lazy" decoding="async" alt=""><img src="assets/learn-13.webp" width="1080" height="1440" loading="lazy" decoding="async" alt=""><img src="assets/learn-17.webp" width="1080" height="1440" loading="lazy" decoding="async" alt=""></div>
     </a>
   </section>
 
@@ -108,7 +138,7 @@
 </main>
 
 <footer class="site-foot">
-  <div class="foot-inner"><span>发起 · 星绒　整理 · 沈知白</span><span>非官方玩家整理 · 仅供游戏交流与学习</span><span>2026-12-26</span></div>
+  <div class="foot-inner"><span>发起 · 星绒　整理 · 沈知白</span><span>非官方玩家整理 · 仅供游戏交流与学习</span><span>2026-12-27</span></div>
 </footer>
 <script src="data/works.js"></script>
 <script src="js/works.js"></script>
