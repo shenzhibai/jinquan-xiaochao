@@ -10,7 +10,8 @@ window.WORKS = [
     duration: '10:45',
     note: '完整合集 · 含速查图',
     href: 'https://www.bilibili.com/video/BV1aXUQzBEJc',
-    cover: 'assets/works/landing-guide.webp'
+    cover: 'assets/works/landing-guide.webp',
+    coverSmall: 'assets/works/landing-guide-400.webp'
   },
   {
     id: 'airport-archive',
@@ -22,6 +23,7 @@ window.WORKS = [
     duration: '01:43',
     note: 'CODM 落点攻略',
     href: 'https://www.bilibili.com/video/BV1N6SFzSEuP',
-    cover: 'assets/works/airport.webp'
+    cover: 'assets/works/airport.webp',
+    coverSmall: 'assets/works/airport-400.webp'
   }
 ];
